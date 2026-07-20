@@ -21,7 +21,7 @@ public interface Page<T>{
      * @param ordinal the ordinal value
      * @param totalPagesCount the totalPagesCount value
      * @param totalItemsCount the totalItemsCount value
-     * @param maximumItemsPerPageCount the maximumItemsPerPageCount value
+     * @param maximumItemsPerPageCount the maximumItemsPerPageCount value. it can be null
      * @param items the items value
      * @return the result of from
      */
@@ -29,7 +29,7 @@ public interface Page<T>{
         int ordinal,
         int totalPagesCount,
         int totalItemsCount,
-        int maximumItemsPerPageCount,
+        Integer maximumItemsPerPageCount,
         Sequence<S> items
     ){
         return new ItemsPage<>(
@@ -57,10 +57,13 @@ public interface Page<T>{
      */
     int totalItemsCount();
     /**
-     * Performs maximumItemsPerPageCount.
+     * Maximum items per page. It can be null
+     *  null - means all itens are retried
+     *  0 - means no item is retried. The page is returned with paging calculations but no items
+     *  > 0 - means the number of items per page
      * @return the result of maximumItemsPerPageCount
      */
-    int maximumItemsPerPageCount();
+    Integer maximumItemsPerPageCount();
     
     /**
      * Performs items.
@@ -101,7 +104,7 @@ class EmptyPage<T> implements Page<T>{
     }
     
     @Override
-    public int maximumItemsPerPageCount() {
+    public Integer maximumItemsPerPageCount() {
         return 0;
     }
     
@@ -142,7 +145,7 @@ class MappedPage<T,O> implements Page<T> {
     }
     
     @Override
-    public int maximumItemsPerPageCount() {
+    public Integer maximumItemsPerPageCount() {
         return original.maximumItemsPerPageCount();
     }
     
@@ -157,6 +160,6 @@ class MappedPage<T,O> implements Page<T> {
 
 }
 
-record ItemsPage<T>(int ordinal, int totalPagesCount, int totalItemsCount, int maximumItemsPerPageCount, Sequence<T> items) implements Page<T>{
+record ItemsPage<T>(int ordinal, int totalPagesCount, int totalItemsCount, Integer maximumItemsPerPageCount, Sequence<T> items) implements Page<T>{
 
 }

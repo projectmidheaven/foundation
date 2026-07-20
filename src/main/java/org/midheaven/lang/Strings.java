@@ -3,6 +3,7 @@ package org.midheaven.lang;
 import org.midheaven.collections.Sequence;
 import org.midheaven.lang.Strings.Splitter;
 
+import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 import java.util.stream.Collector;
@@ -201,6 +202,16 @@ public class Strings {
 				case CAMEL -> word.substring(0,1).toLowerCase() + word.substring(1);
 			};
 		}
+	}
+	
+	/**
+	 * Checks whether the text is contained in the options
+	 * @param text the text value
+	 * @param options options to consider
+	 * @return {@code true} if it is not null and it is contained
+	 */
+	public static <C extends CharSequence> boolean isOneOf(@Nullable C text, Set<@NotNullable C> options) {
+		return text !=null && options.contains(text);
 	}
 	
 	/**
