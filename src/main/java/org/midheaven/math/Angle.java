@@ -11,6 +11,8 @@ import java.math.BigDecimal;
  */
 public class Angle implements AdditionGroup<Angle>, Ordered<Angle> {
     
+    public static final Angle ZERO = Angle.ofDegrees(0);
+    
     /**
      * Returns of Radians.
      * @param radians the radians value
@@ -20,6 +22,11 @@ public class Angle implements AdditionGroup<Angle>, Ordered<Angle> {
         Check.argumentIsNotNull(radians);
         return new Angle(radians.times(180).over(Rational.PI));
     }
+    
+    public static @NotNullable Angle ofRadians(double radians){
+        return new Angle(Rational.from(radians * 180).over(Rational.PI));
+    }
+    
     
     /**
      * Returns of Degrees.
@@ -58,6 +65,19 @@ public class Angle implements AdditionGroup<Angle>, Ordered<Angle> {
         return Rational.of(modulo);
     }
     
+    public static Angle fromRetangle(Rational x, Rational y) {
+        if (y.isZero()) {
+            return x.isNegative() ? Angle.ofDegrees(180) : Angle.ZERO;
+        } else if (x.isZero()) {
+            return y.isNegative() ? Angle.ofDegrees(-90) : Angle.ofDegrees(90);
+        } else if (x.isNegative() && !y.isNegative()){
+            return Angle.ofRadians(Math.atan2(y.toDouble(), x.toDouble())).plus(Angle.ofDegrees(180));
+        }  else  if (x.isNegative() && y.isNegative()){
+            return Angle.ofRadians(Math.atan2(y.toDouble(), x.toDouble())).minus(Angle.ofDegrees(180));
+        }
+        return Angle.ofRadians(Math.atan2(y.toDouble(), x.toDouble()));
+    }
+    
     private final Rational angleInDegrees;
     
     /**
@@ -69,6 +89,13 @@ public class Angle implements AdditionGroup<Angle>, Ordered<Angle> {
         this.angleInDegrees = angleInDegrees;
     }
     
+    Rational degrees(){
+        return angleInDegrees;
+    }
+    
+    Rational radians(){
+        return angleInDegrees.over(180).times(Rational.PI);
+    }
     
     /**
      * Performs negate.
@@ -252,5 +279,37 @@ public class Angle implements AdditionGroup<Angle>, Ordered<Angle> {
      */
     public String toString(){
         return angleInDegrees.toString();
+    }
+    
+    public Rational cos() {
+        if (isZero()){
+            return Rational.ONE;
+        }
+        
+        var reduced = reduceDegrees(this.angleInDegrees);
+        
+        if (reduced.isEqualTo(180)){
+            return Rational.NEGATIVE_ONE;
+        } else if (reduced.isEqualTo(90) || reduced.isEqualTo(270)){
+            return Rational.ZERO;
+        }
+        return Rational.from(Math.cos(this.radians().toDouble()));
+    }
+    
+    public Rational sin() {
+        if (isZero()){
+            return Rational.ZERO;
+        }
+        
+        var reduced = reduceDegrees(this.angleInDegrees);
+        
+        if (reduced.isEqualTo(180)){
+            return Rational.ZERO;
+        } else if (reduced.isEqualTo(90)){
+            return Rational.ONE;
+        } else if (this.angleInDegrees.isEqualTo(270)){
+            return Rational.NEGATIVE_ONE;
+        }
+        return Rational.from(Math.sin(this.radians().toDouble()));
     }
 }

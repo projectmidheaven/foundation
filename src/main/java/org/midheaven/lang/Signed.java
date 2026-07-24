@@ -54,11 +54,7 @@ public interface Signed<T> {
      *
      * @return {@link #negate()} when this value is negative; otherwise this instance
      */
-    @Nullable
-    /**
-     * Performs abs.
-     * @return the result of abs
-     */
+    @NotNullable
     default T abs() {
         return this.sign() < 0 ? this.negate() : (T)this;
     }

@@ -101,6 +101,11 @@ final class RationalNegativeOne implements Rational{
     }
     
     @Override
+    public Rational squareRoot() {
+        throw ArithmeticExceptions.squareRootOfNegative();
+    }
+    
+    @Override
     public int compareTo(long other) {
         return Long.compare(-1, other);
     }

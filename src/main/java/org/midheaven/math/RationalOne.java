@@ -117,6 +117,11 @@ final class RationalOne implements Rational{
     }
     
     @Override
+    public Rational squareRoot() {
+        return this;
+    }
+    
+    @Override
     public int compareTo(long other) {
         return Long.compare(1, other);
     }

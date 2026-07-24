@@ -132,6 +132,7 @@ final class InvertedRational implements Rational {
         }
     }
     
+    
     @Override
     public int compareTo(long other) {
         return Long.compare(0, other);

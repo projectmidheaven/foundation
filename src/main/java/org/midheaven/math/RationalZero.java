@@ -176,4 +176,9 @@ final class RationalZero implements Rational{
     public Rational decrement() {
         return Rational.NEGATIVE_ONE;
     }
+    
+    @Override
+    public Rational squareRoot() {
+        return this;
+    }
 }

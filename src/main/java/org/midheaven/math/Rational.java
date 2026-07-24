@@ -11,6 +11,7 @@ import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.math.MathContext;
 import java.util.Objects;
 
 @ValueClass
@@ -255,4 +256,9 @@ public sealed interface Rational extends Numeric, Ordered<Rational>, LongOrdered
     
     @NotNullable Rational increment();
     @NotNullable Rational decrement();
+    
+    default Rational squareRoot() {
+        return Rational.of(toBigDecimal().sqrt(MathContext.DECIMAL128));
+    }
+    
 }

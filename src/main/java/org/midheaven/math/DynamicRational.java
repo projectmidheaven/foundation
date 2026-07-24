@@ -29,8 +29,8 @@ final class DynamicRational implements Rational{
             // gcd division is not necessary
             return new DynamicRational(numerator, denominator);
         }
-
-        var gcd = numerator.gcd(denominator);
+        
+        var gcd = numerator.gcd(denominator).abs();
         numerator = numerator.divideAndRemainder(gcd).divider();
         denominator  = denominator.divideAndRemainder(gcd).divider();
 
