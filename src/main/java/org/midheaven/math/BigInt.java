@@ -128,7 +128,17 @@ final class BigInt implements Int {
     public long toLong() {
         return value.longValueExact();
     }
-
+    
+    @Override
+    public float toFloat() {
+        return value.floatValue();
+    }
+    
+    @Override
+    public double toDouble() {
+        return value.doubleValue();
+    }
+    
     /**
      * Returns to Int.
      * @return the result of toInt

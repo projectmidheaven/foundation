@@ -11,6 +11,16 @@ import java.math.BigDecimal;
 final class RationalNegativeOne implements Rational{
     
     @Override
+    public int toInt() {
+        return -1;
+    }
+    
+    @Override
+    public long toLong() {
+        return -1;
+    }
+    
+    @Override
     public boolean equals(Object other) {
         return this == other || (other instanceof Rational that && that.isNegativeOne());
     }
@@ -61,12 +71,7 @@ final class RationalNegativeOne implements Rational{
         return BigDecimal.ONE.negate();
     }
     
-    @Override
-    public long toLong() {
-        return -1L;
-    }
-    
-    
+   
     @Override
     public Rational floor() {
         return this;

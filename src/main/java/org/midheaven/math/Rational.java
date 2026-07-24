@@ -17,7 +17,7 @@ import java.util.Objects;
 /**
  * Defines the contract for Rational.
  */
-public sealed interface Rational extends Ordered<Rational>, LongOrdered, Signed<Rational>, Field<Rational>
+public sealed interface Rational extends Numeric, Ordered<Rational>, LongOrdered, Signed<Rational>, Field<Rational>
     permits DynamicRational, InvertedRational, RationalNegativeOne, RationalOne, RationalZero, WholeRational {
     
     static @NotNullable Arithmetic<Rational, Rational> arithmetic(){
@@ -131,6 +131,46 @@ public sealed interface Rational extends Ordered<Rational>, LongOrdered, Signed<
         return parse(value.toString());
     }
     
+    
+    @Override
+    default @NotNullable Rational toRational() {
+        return this;
+    }
+    
+    /***
+     * The equivalent {@code int} value.
+     * This is equivalent to divide the numerator by the denominator using long division, discarding the remainder.
+     * @return the equivalent long value.
+     */
+    @Override
+    int toInt();
+    
+    /***
+     * The equivalent {@code long} value.
+     * This is equivalent to divide the numerator by the denominator using long division, discarding the remainder.
+     * @return the equivalent long value.
+     */
+    long toLong();
+    
+    /***
+     * The equivalent {@code BigInteger} value.
+     * This is equivalent to divide the numerator by the denominator using long division, discarding the remainder.
+     * @return the equivalent long value.
+     */
+    default BigInteger toBigInteger(){
+        return this.numerator().divideAndRemainder(this.denominator()).divider().toBigInteger();
+    }
+    
+    @Override
+    default float toFloat() {
+        return toBigDecimal().floatValue();
+    }
+    
+    @Override
+    default double toDouble() {
+        return toBigDecimal().doubleValue();
+    }
+    
     @Override
     boolean equals(Object other);
     
@@ -180,16 +220,6 @@ public sealed interface Rational extends Ordered<Rational>, LongOrdered, Signed<
     @NotNullable Rational square();
     
     @NotNullable Rational cube();
-    
-    @NotNullable BigDecimal toBigDecimal();
-
-    /***
-     * The equivalent {@code Long} value.
-     * This is equivalent to divide the numerator by the denominator using long division, discarding the remainder.
-     * If {@link #isWhole()}  is {@code true}, and the value fits in a Long, this value is the numerator.
-     * @return the equivalent long value.
-     */
-    long toLong();
     
     @NotNullable Rational floor();
     

@@ -140,7 +140,17 @@ final class Int64 implements Int {
     public long toLong() {
         return value;
     }
-
+    
+    @Override
+    public float toFloat() {
+        return value;
+    }
+    
+    @Override
+    public double toDouble() {
+        return value;
+    }
+    
     /**
      * Returns to Int.
      * @return the result of toInt

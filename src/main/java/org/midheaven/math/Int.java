@@ -7,14 +7,13 @@ import org.midheaven.lang.Nullable;
 import org.midheaven.lang.Ordered;
 import org.midheaven.lang.Signed;
 
-import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Objects;
 
 /**
  * Defines the contract for Int.
  */
-public sealed interface Int extends Ordered<Int> , LongOrdered, Signed<Int>, AdditionGroup<Int>, MultiplicationMonoid<Int>
+public sealed interface Int extends Numeric, Ordered<Int> , LongOrdered, Signed<Int>, AdditionGroup<Int>, MultiplicationMonoid<Int>
     permits Int32, Int64, IntZero, IntOne, IntNegativeOne, BigInt{
 
     static @NotNullable Arithmetic<Int, Rational> arithmetic(){
@@ -127,20 +126,10 @@ public sealed interface Int extends Ordered<Int> , LongOrdered, Signed<Int>, Add
         return over((long)other);
     }
     
-    @NotNullable BigInteger toBigInteger();
-
     @NotNullable Int square();
     
     @NotNullable Int cube();
     
-    @NotNullable BigDecimal toBigDecimal();
-
-    long toLong();
-
-    int toInt();
-    
-    @NotNullable Rational toRational();
-
     default @NotNullable Int raisedTo(int exponent){
         if (exponent < 0) {
             throw ArithmeticExceptions.integerInversion();

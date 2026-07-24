@@ -5,6 +5,7 @@ import org.midheaven.lang.Nullable;
 import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Objects;
 
 @ValueClass
@@ -185,12 +186,23 @@ final class WholeRational implements Rational {
     public BigDecimal toBigDecimal() {
         return new BigDecimal(this.value);
     }
-
+    
+    @Override
+    public int toInt() {
+        return (int)this.value;
+    }
+    
     @Override
     public long toLong() {
         return this.value;
     }
-
+    
+    @Override
+    public BigInteger toBigInteger() {
+        return BigInteger.valueOf(this.value);
+    }
+    
+    
     @Override
     public Rational floor() {
         return this;

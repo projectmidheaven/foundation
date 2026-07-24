@@ -3,6 +3,7 @@ package org.midheaven.math;
 import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 
 @ValueClass
 /**
@@ -62,10 +63,19 @@ final class RationalZero implements Rational{
     }
     
     @Override
+    public int toInt() {
+        return 0;
+    }
+    
+    @Override
     public long toLong() {
         return 0;
     }
     
+    @Override
+    public BigInteger toBigInteger() {
+        return BigInteger.ZERO;
+    }
     
     @Override
     public Rational floor() {

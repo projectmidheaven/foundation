@@ -1,8 +1,10 @@
 package org.midheaven.math;
 
+import org.midheaven.lang.NotNullable;
 import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 
 @ValueClass
 /**
@@ -61,8 +63,28 @@ final class RationalOne implements Rational{
     }
     
     @Override
+    public int toInt() {
+        return 1;
+    }
+    
+    @Override
     public long toLong() {
         return 1;
+    }
+    
+    @Override
+    public float toFloat() {
+        return 1f;
+    }
+    
+    @Override
+    public double toDouble() {
+        return 1d;
+    }
+    
+    @Override
+    public @NotNullable BigInteger toBigInteger() {
+        return BigInteger.ONE;
     }
     
     

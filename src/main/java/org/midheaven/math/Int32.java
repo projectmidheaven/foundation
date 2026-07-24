@@ -124,7 +124,17 @@ final class Int32 implements Int {
     public long toLong() {
         return value;
     }
-
+    
+    @Override
+    public float toFloat() {
+        return this.value;
+    }
+    
+    @Override
+    public double toDouble() {
+        return this.value;
+    }
+    
     /**
      * Returns to Int.
      * @return the result of toInt

@@ -17,6 +17,19 @@ public interface Page<T>{
     }
     
     /**
+     * @return a Page with a single element
+     */
+    static <S> Page<S> single(S value){
+        return new ItemsPage<S>(
+            1,
+            1,
+            1,
+            1,
+            Sequence.builder().of(value)
+        );
+    }
+    
+    /**
      * Creates an instance from the provided source.
      * @param ordinal the ordinal value
      * @param totalPagesCount the totalPagesCount value

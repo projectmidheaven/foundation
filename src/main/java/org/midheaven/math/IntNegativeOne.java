@@ -74,6 +74,16 @@ final class IntNegativeOne implements Int {
     }
     
     @Override
+    public float toFloat() {
+        return -1f;
+    }
+    
+    @Override
+    public double toDouble() {
+        return -1d;
+    }
+    
+    @Override
     public int toInt() {
         return -1;
     }

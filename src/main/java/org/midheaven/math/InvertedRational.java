@@ -1,9 +1,11 @@
 package org.midheaven.math;
 
 import org.midheaven.lang.HashCode;
+import org.midheaven.lang.NotNullable;
 import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
+import java.math.BigInteger;
 
 @ValueClass
 /**
@@ -78,7 +80,17 @@ final class InvertedRational implements Rational {
     
     @Override
     public long toLong() {
-        return 0;
+        return 0;  // 1/x is allways < 0 if x =!= 1.
+    }
+    
+    @Override
+    public @NotNullable BigInteger toBigInteger() {
+        return BigInteger.ZERO; // 1/x is allways < 0 if x =!= 1.
+    }
+    
+    @Override
+    public int toInt() {
+        return 0;  // 1/x is allways < 0 if x =!= 1.
     }
     
     

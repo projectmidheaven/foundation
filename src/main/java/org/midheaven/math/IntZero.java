@@ -63,6 +63,16 @@ final class IntZero implements Int{
     }
     
     @Override
+    public float toFloat() {
+        return 0;
+    }
+    
+    @Override
+    public double toDouble() {
+        return 0;
+    }
+    
+    @Override
     public int toInt() {
         return 0;
     }

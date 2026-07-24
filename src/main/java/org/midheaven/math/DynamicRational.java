@@ -76,6 +76,11 @@ final class DynamicRational implements Rational{
     }
     
     @Override
+    public int toInt() {
+        return toBigDecimal().intValue();
+    }
+    
+    @Override
     public Rational floor() {
         // ⌊−x⌋=−⌊x⌋−1.
         if (this.isNegative()){
