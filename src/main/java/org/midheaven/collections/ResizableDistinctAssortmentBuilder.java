@@ -1,19 +1,25 @@
 package org.midheaven.collections;
 
 import java.util.Arrays;
-import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Builder for Resizable Distinct Assortment instances.
  */
 public class ResizableDistinctAssortmentBuilder {
-
+    
+    private final DistinctAssortmentBuilder parent;
+    
+    public ResizableDistinctAssortmentBuilder(DistinctAssortmentBuilder parent) {
+        this.parent = parent;
+    }
+    
     /**
      * Returns an empty instance.
      * @return the result of empty
      */
     public <T> ResizableDistinctAssortment<T> empty() {
-        return new ResizableSetAssortment<>(new HashSet<>());
+        return new ResizableSetAssortment<>(parent.baseSet());
     }
 
     /**
@@ -41,9 +47,9 @@ public class ResizableDistinctAssortmentBuilder {
             return empty();
         }
 
-        return AssortmentSupport.<T, HashSet<T> , ResizableDistinctAssortment<T>>from(
+        return AssortmentSupport.<T, Set<T>, ResizableDistinctAssortment<T>>from(
                 origin,
-                HashSet::new,
+                parent::baseSet,
                 ResizableSetAssortment::new
         );
     }

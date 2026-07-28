@@ -1,7 +1,10 @@
 package org.midheaven.collections;
 
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Builder for Distinct Assortment instances.
@@ -10,15 +13,25 @@ public class DistinctAssortmentBuilder {
     
     static final DistinctAssortmentBuilder INSTANCE = new DistinctAssortmentBuilder();
     
+    private boolean sequenced = false;
+    
     private DistinctAssortmentBuilder(){}
     /**
      * Performs resizable.
      * @return the result of resizable
      */
     public ResizableDistinctAssortmentBuilder resizable() {
-        return new ResizableDistinctAssortmentBuilder();
+        return new ResizableDistinctAssortmentBuilder(this);
     }
-
+    
+    /**
+     *  Indicates the build DistinctAssortment must follow insertion order.
+     */
+    public DistinctAssortmentBuilder sequenced() {
+        this.sequenced = true;
+        return this;
+    }
+    
     /**
      * Returns an empty instance.
      * @return the result of empty
@@ -45,15 +58,19 @@ public class DistinctAssortmentBuilder {
      * @return the result of of
      */
     public <U> DistinctAssortment<U> of(U a, U b, U ... others ){
-        var origin = new HashSet<U>();
+        Set<U> origin = baseSet();
         origin.add(a);
         origin.add(b);
         
-        if (others != null){
+        if (others != null && others.length > 0){
             origin.addAll(Arrays.asList(others));
         }
         
-        return from(origin);
+        return AssortmentSupport.<U, Set<U> , DistinctAssortment<U>>from(
+            origin,
+            this::baseSet,
+            ResizableSetAssortment::new
+        );
     }
     
     /**
@@ -79,11 +96,20 @@ public class DistinctAssortmentBuilder {
         if (!origin.iterator().hasNext() ) {
             return empty();
         }
-
-        return AssortmentSupport.<T, HashSet<T> , DistinctAssortment<T>>from(
+        
+        return AssortmentSupport.<T, Set<T> , DistinctAssortment<T>>from(
                 origin,
-                HashSet::new,
+                this::baseSet,
                 ResizableSetAssortment::new
         );
     }
+    
+    <T> Set<T> baseSet(){
+        return sequenced ? new LinkedHashSet<>() : new HashSet<>();
+    }
+    
+    <T> Set<T> baseSet(Collection<? extends T> s){
+        return sequenced ? new LinkedHashSet<>(s) : new HashSet<>(s);
+    }
+  
 }

@@ -14,6 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -472,6 +473,22 @@ public class AssortmentTestCases {
 			assertFalse(sequence.containsAll(Array.of(3, 4)));
 
 		}
+		
+	}
+	
+	@Test
+	public void sequencedDistinctAssortments() {
+
+		var a = DistinctAssortment.builder().of("Zebra", "Apple", "Mango");
+		
+		var b = DistinctAssortment.builder().sequenced().of("Zebra", "Apple", "Mango");
+		
+		assertEquals(a, b);
+		
+		var s = Sequence.builder().of("Zebra", "Apple", "Mango");
+		assertNotEquals(s, a.toSequence());
+		assertEquals(s, b.toSequence());
+	
 		
 	}
 }
