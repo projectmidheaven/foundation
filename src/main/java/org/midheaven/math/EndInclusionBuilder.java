@@ -29,7 +29,7 @@ public class EndInclusionBuilder<T, U> {
         return new BoundaryInterval<>(
             domain,
             new ActualBoundary<>(domain, true, endIntervalBuilder.isOpen,  endIntervalBuilder.minimum),
-            new ActualBoundary<>(domain, false, false, maximum)
+            new ActualBoundary<>(domain, false, maximum == null, maximum)
         ).reduce();
     }
 

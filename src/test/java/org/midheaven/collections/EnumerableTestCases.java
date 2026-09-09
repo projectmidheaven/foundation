@@ -121,7 +121,9 @@ public class EnumerableTestCases {
     @Test
     public void enumerableLimit(){
         var sequence = Enumerable.iterate(0, it -> it + 1).limit(6).toSequence();
-
+        
+        assertEquals(6, sequence.count().toInt());
+        
         assertFalse(sequence.isEmpty());
         assertEquals(6, sequence.count().toInt());
         assertEquals(0, sequence.getAt(0).orElse(-1));
@@ -130,6 +132,20 @@ public class EnumerableTestCases {
         assertEquals(3, sequence.getAt(3).orElse(-1));
         assertEquals(4, sequence.getAt(4).orElse(-1));
         assertEquals(5, sequence.getAt(5).orElse(-1));
+        
+        var other = Sequence.builder().of("A", "B");
+        
+        var limited = other.limit(3);
+        
+        assertEquals(other.toSequence(), limited.toSequence());
+        assertEquals(other.count(), limited.count());
+        
+        
+        other = Sequence.builder().of("A", "B", "C", "D", "E");
+        
+        limited = other.limit(3);
+        
+        assertEquals(3, limited.count().toInt());
     }
     
     @Test
@@ -315,7 +331,23 @@ public class EnumerableTestCases {
         assertEquals(7 ,  Sequence.builder().of(1,2,3,4,5,6,7).maximum((Comparator.naturalOrder())).orElse(-1));
         assertEquals( 1,  Sequence.builder().of(1,2,3,4,5,6,7).maximum(Comparator.<Integer>naturalOrder().reversed()).orElse(-1));
     }
-
+    
+    @Test
+    public void enumerableIndexOf(){
+        assertEquals(4, (Sequence.builder().of(1,2,3,4,5,6,7).indexOf(5)).toInt());
+        assertEquals(4, Sequence.builder().of(1,2,3,4,5,6,7).map(it -> it * 2).indexOf(10).toInt());
+        
+    }
+    
+    @Test
+    public void enumerableContains(){
+        assertTrue(Sequence.builder().of(1,2,3,4,5,6,7).contains(5));
+        assertTrue(Sequence.builder().of(1,2,3,4,5,6,7).map(it -> it * 2).contains(14));
+        
+        assertTrue(DistinctAssortment.builder().of(1,2,3,4,5,6,7).contains(5));
+        assertTrue(DistinctAssortment.builder().of(1,2,3,4,5,6,7).contains(3));
+    }
+    
     @Test
     public void union(){
         var a = Association.builder().resizable().empty();

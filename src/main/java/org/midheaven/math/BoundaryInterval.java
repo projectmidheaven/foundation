@@ -4,6 +4,8 @@ import org.midheaven.lang.HashCode;
 import org.midheaven.lang.Maybe;
 import org.midheaven.lang.Ordered;
 
+import java.util.Objects;
+
 /**
  * Represents Boundary Interval.
  */
@@ -145,7 +147,22 @@ final class ActualBoundary<T> implements Interval.Boundary<T>, Ordered<ActualBou
                                : domain.applyMaximum(value)
         ;
     }
-
+    
+    @Override
+    public boolean equals(Object obj) {
+        return obj instanceof ActualBoundary<?> that
+            && this.isOpen == that.isOpen
+            && this.order == that.order
+            && Objects.equals(this.value, that.value)
+        ;
+    }
+    
+    @Override
+    public int hashCode() {
+        return HashCode.of(value);
+    }
+    
+    @Override
     public String toString(){
         if (isInfinity()){
             if (order == -1){

@@ -16,7 +16,7 @@ final class LimitingPipe<T> extends Pipe<T,T, long[]> {
 
     @Override
     Length estimateLength(Length previousPipeLength) {
-        return Length.finite(Int.of(maxCount));
+        return previousPipeLength.min(Length.finite(Int.of(maxCount)));
     }
 
 

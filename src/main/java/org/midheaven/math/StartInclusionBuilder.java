@@ -20,7 +20,7 @@ public class StartInclusionBuilder<T, U> {
      * @return the result of inclusive
      */
     public EndIntervalBuilder<T, U> inclusive(){
-        return new EndIntervalBuilder<>(this.intervalBuilder, minimum, false);
+        return new EndIntervalBuilder<>(this.intervalBuilder, minimum, minimum == null);
     }
 
     /**

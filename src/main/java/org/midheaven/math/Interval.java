@@ -72,11 +72,10 @@ public interface Interval<T> {
         Maybe<T> value();
     }
     
-    /**
-     * Performs ranging.
-     * @param type the type value
-     * @return the result of ranging
-     */
+    static Interval<Integer> between(int min, int max){
+        return ranging(Integer.class).between(min,max);
+    }
+    
     static <C extends Comparable<C>> IntervalBuilder<C, C> ranging(Class<C> type){
         return new IntervalBuilder<C, C>(Domain.natural());
     }
@@ -153,5 +152,6 @@ public interface Interval<T> {
     default <R> R apply(Function<Interval<T> , R> calculation){
         return calculation.apply(this);
     }
+  
 }
 

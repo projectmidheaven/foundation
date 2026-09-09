@@ -33,7 +33,7 @@ public class RandomTestCases {
         assertNotNull(i);
         assertTrue(i >= 0 && i <=3 );
 
-        RandomGenerator<Key<Concept>> d = RandomGeneratorProvider.standard().generate(r -> Key.of(Concept.class, r.bigIntegers().next().toString()));
+        RandomGenerator<Key<Concept>> d = RandomGeneratorProvider.standard().apply(r -> Key.of(Concept.class, r.bigIntegers().next().toString()));
         RandomGenerator<Key<Concept>> m = RandomGeneratorProvider.standard().bigIntegers().generateNext(r -> Key.of(Concept.class, r.next().toString()));
 
         var list = RandomGeneratorProvider.standard().doubles().stream().limit(10).toList();

@@ -24,7 +24,7 @@ final class TransformSequenceView<O, T> extends AbstractSequence<T>{
     public Int indexOf(Object element) {
         IntAccumulator index = new IntAccumulator();
         for (var item : original){
-            if (Objects.equals(item, element)){
+            if (Objects.equals(transformation.apply(item), element)){
                 return index.get();
             }
             index.increment();
@@ -62,7 +62,7 @@ final class TransformSequenceView<O, T> extends AbstractSequence<T>{
         }
         return true;
     }
-
+    
     @Override
     public Int count() {
         return original.count();

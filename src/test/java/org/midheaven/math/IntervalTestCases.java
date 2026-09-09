@@ -3,13 +3,29 @@ package org.midheaven.math;
 import org.junit.jupiter.api.Test;
 import org.midheaven.lang.Maybe;
 
+import java.util.HashSet;
 import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-public class IntervalTestCases {
 
+public class IntervalTestCases {
+    
+    
+    @Test
+    public void hashCodeAndEqualsAreConsistent(){
+        var a = Interval.ranging(Integer.class).from(Maybe.none()).inclusive().to(Maybe.none()).inclusive();
+        var b = Interval.ranging(Integer.class).from(Maybe.none()).inclusive().to(Maybe.none()).inclusive();
+        var c = Interval.ranging(Integer.class).fromInfinity().toInfinity();
+        var set = new HashSet<>();
+        set.add(a);
+        set.add(b);
+        set.add(c);
+        
+        assertEquals(1, set.size());
+    }
+    
     @Test
     public void boundariesAreConsistent(){
 
@@ -163,4 +179,6 @@ public class IntervalTestCases {
                           ? Maybe.of(0)
                           : i.maximum().value().merge(i.minimum().value(), (max, min) -> max - min);
     }
+    
+
 }

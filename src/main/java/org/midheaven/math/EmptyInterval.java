@@ -57,7 +57,7 @@ final class EmptyInterval<T> implements Interval<T> {
     public boolean contains(Interval<T> other) {
         return other.isEmpty();
     }
-    
+
     @Override
     public boolean equals(Object other) {
         return this == other

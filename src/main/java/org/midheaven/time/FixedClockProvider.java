@@ -16,7 +16,7 @@ public class FixedClockProvider implements org.midheaven.time.ClockProvider {
     private final Clock clock;
 
     /**
-     * Created a {@link FixedClockProvider} fixed at a given instant
+     * Creates a {@link FixedClockProvider} fixed at a given instant
      * @param dateTime the fixed instant as a ZonedDateTime
      * @return the resulting provider
      */
@@ -25,7 +25,7 @@ public class FixedClockProvider implements org.midheaven.time.ClockProvider {
     }
     
     /**
-     * Created a {@link FixedClockProvider} fixed at a given instant
+     * Creates a {@link FixedClockProvider} fixed at a given instant
      * @param dateTime the fixed instant as a LocalDateTime in UTC
      * @return the resulting provider
      */
@@ -34,7 +34,7 @@ public class FixedClockProvider implements org.midheaven.time.ClockProvider {
     }
     
     /**
-     * Created a {@link FixedClockProvider} fixed at a given instant in a given zoneId
+     * Creates a {@link FixedClockProvider} fixed at a given instant in a given zoneId
      * @param dateTime the fixed instant as a LocalDateTime ar the given zoneId
      * @param zoneId the reference {@code ZoneId}
      * @return the resulting provider
@@ -44,7 +44,7 @@ public class FixedClockProvider implements org.midheaven.time.ClockProvider {
     }
     
     /**
-     * Created a {@link FixedClockProvider} fixed at a given instant in a given zoneId
+     * Creates a {@link FixedClockProvider} fixed at a given instant in a given zoneId
      * @param instant the fixed instant
      * @param zoneId the reference {@code ZoneId}
      * @return the resulting provider

@@ -140,12 +140,21 @@ public class RandomGeneratorProvider implements AvailableRandomGenerators{
     }
 
     /**
-     * Performs generate.
-     * @param generator the generator value
-     * @return the result of generate
+     * Creates an RandomGenerator of a new T using a funtion that used one of the available generators
+     * @param generator the generator function
+     * @return the resulting RandomGenerator
      */
-    public <T> RandomGenerator<T> generate(Function<AvailableRandomGenerators, T> generator) {
+    public <T> RandomGenerator<T> apply(Function<AvailableRandomGenerators, T> generator) {
         return () -> generator.apply(RandomGeneratorProvider.this);
+    }
+    
+    /**
+     * Creates an RandomGenerator of a new T using a factory
+     * @param factory the generator function
+     * @return the resulting RandomGenerator
+     */
+    public <T> RandomGenerator<T> provide(Function<AvailableRandomGenerators, RandomGenerator<T>> factory) {
+        return factory.apply(RandomGeneratorProvider.this);
     }
 
 }

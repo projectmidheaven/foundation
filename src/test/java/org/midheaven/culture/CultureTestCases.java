@@ -36,4 +36,22 @@ public class CultureTestCases {
         assertEquals( CountryCode.parse("BR"), culture.countryCode().orNull());
 
     }
+    
+    @Test
+    public void parseCountryDivision(){
+        assertEquals(new CountryDivisionCode("BR", "SP"),  CountryDivisionCode.parse("BR-SP"));
+        assertEquals(new CountryDivisionCode("US", "NY"),  CountryDivisionCode.parse("US-NY"));
+        assertEquals(new CountryDivisionCode("PT", "05"),  CountryDivisionCode.parse("PT-05"));
+        
+        assertEquals(CountryCode.parse("BR"),  CountryDivisionCode.parse("BR-SP").countryCode());
+        assertEquals(CountryCode.parse("US"),  CountryDivisionCode.parse("US-NY").countryCode());
+        assertEquals(CountryCode.parse("PT"),  CountryDivisionCode.parse("PT-05").countryCode());
+        
+        
+        assertThrows(ParsingException.class, () ->  Culture.parse("somethingPretty"));
+        assertThrows(ParsingException.class, () ->  Culture.parse("br=SP"));
+        assertThrows(ParsingException.class, () ->  Culture.parse("pt-rj"));
+        assertThrows(ParsingException.class, () ->  Culture.parse("BR_SP"));
+    }
+    
 }

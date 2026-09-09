@@ -58,5 +58,11 @@ public interface AvailableRandomGenerators {
      * @return the result of rationals
      */
     RationalRandomGenerator rationals();
+    
+    /**
+     * Performs rationals.
+     * @return the result of rationals
+     */
+    StringRandomGeneratorBuilder strings();
 
 }

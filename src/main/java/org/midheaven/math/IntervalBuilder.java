@@ -23,7 +23,7 @@ public class IntervalBuilder<T, U> {
      * @param max the max value
      * @return the result of between
      */
-    Interval<T> between(U min , U max){
+    public Interval<T> between(U min , U max){
         Objects.requireNonNull(min);
         Objects.requireNonNull(max);
         return from(min).inclusive().to(max).inclusive();
@@ -34,7 +34,7 @@ public class IntervalBuilder<T, U> {
      * @param value the value value
      * @return the result of at
      */
-    Interval<T> at(U value){
+    public Interval<T> at(U value){
         Objects.requireNonNull(value);
         return from(value).inclusive().to(value).inclusive();
     }

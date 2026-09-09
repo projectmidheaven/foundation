@@ -95,7 +95,9 @@ public sealed interface Maybe<T> permits Some, None{
     @NotNullable Maybe<T> filter(@NotNullable Predicate<T> predicate);
     @NotNullable <R> Maybe<R> map(@NotNullable Function<T, R> transform);
     @NotNullable <R> Maybe<R> flatMap(@NotNullable Function<T, Maybe<R>> transform);
-
+    
+    @NotNullable Maybe<T> peek(@NotNullable Consumer<T> consumer);
+    
     @Nullable T orNull();
     @NotNullable T orElseThrow();
     <E extends Throwable> @NotNullable T orElseThrow(Supplier<@NotNullable E> supplier) throws E;
@@ -181,7 +183,13 @@ record Some<T>(T value) implements Maybe<T> {
         Objects.requireNonNull(transform);
         return transform.apply(value);
     }
-
+    
+    @Override
+    public @NotNullable Maybe<T> peek(@NotNullable Consumer<T> consumer) {
+        consumer.accept(value);
+        return this;
+    }
+    
     @Override
     public T orNull() {
         return value;
@@ -324,7 +332,12 @@ record None<T>() implements Maybe<T> {
     public <R> Maybe<R> flatMap(Function<T, Maybe<R>> transform) {
         return Maybe.none();
     }
-
+    
+    @Override
+    public @NotNullable Maybe<T> peek(@NotNullable Consumer<T> consumer) {
+        return this;
+    }
+    
     @Override
     public T orNull() {
         return null;
