@@ -12,7 +12,7 @@ import java.util.ListIterator;
 import java.util.Objects;
 import java.util.function.IntFunction;
 
-class ReadOnlyArrayList<T> extends AbstractSequence<T> {
+class ReadOnlyArrayList<T> extends AbstractBaseSequence<T> {
     
     final T[] array;
     
@@ -133,7 +133,7 @@ class ReadOnlyArrayList<T> extends AbstractSequence<T> {
     
     @Override
     public Sequence<T> reversed() {
-        return new ReversedImmutableSequenceView<>(this);
+        return new ReversedImmutableBaseSequenceView<>(this);
     }
     
     @Override

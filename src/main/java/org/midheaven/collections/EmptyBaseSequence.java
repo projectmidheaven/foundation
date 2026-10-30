@@ -9,14 +9,14 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.function.IntFunction;
 
-class EmptySequence<T> extends AbstractSequence<T> {
+class EmptyBaseSequence<T> extends AbstractBaseSequence<T> {
 
 
 	@SuppressWarnings("rawtypes")
-	private static final EmptySequence ME = new EmptySequence();
+	private static final EmptyBaseSequence ME = new EmptyBaseSequence();
 	
 	@SuppressWarnings("unchecked")
-	public static <X> EmptySequence<X> instance() {
+	public static <X> EmptyBaseSequence<X> instance() {
 		return ME;
 	}
 

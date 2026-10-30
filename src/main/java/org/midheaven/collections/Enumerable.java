@@ -213,7 +213,7 @@ public interface Enumerable<T> extends Iterable<T> , Countable {
         List<T> list;
         if (length instanceof Length.Finite finite){
             if (finite.count().isZero()){
-                return EmptySequence.instance();
+                return EmptyBaseSequence.instance();
             }
             list = new ArrayList<T>((int)finite.count().toLong());
         } else {
@@ -224,7 +224,7 @@ public interface Enumerable<T> extends Iterable<T> , Countable {
             list.add(enumerator.current());
         }
 
-        return new ReadOnlyListSequence<>(list);
+        return new ReadOnlyListBaseSequence<>(list);
     }
     
     

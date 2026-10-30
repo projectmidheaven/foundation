@@ -7,9 +7,9 @@ import java.util.Collections;
 import java.util.List;
 
 
-class ReversedEditableSequenceView<T> extends ReversedImmutableSequenceView<T> implements EditableSequence<T>  {
+class ReversedEditableBaseSequenceView<T> extends ReversedImmutableBaseSequenceView<T> implements EditableSequence<T>  {
 
-	public ReversedEditableSequenceView(EditableSequence<T> original) {
+	public ReversedEditableBaseSequenceView(EditableSequence<T> original) {
 		super(original);
 	}
 	

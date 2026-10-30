@@ -111,6 +111,8 @@ public sealed interface Maybe<T> permits Some, None{
     @NotNullable Maybe<T> merge(@NotNullable Maybe<T> other, @NotNullable BiFunction<T, T, T> calculation);
     @NotNullable Maybe<T> flatMerge(@NotNullable Maybe<T> other, @NotNullable BiFunction<T, T, Maybe<T>> calculation);
 
+    boolean contains(T candidate);
+    
     /**
      * Performs ifPresent.
      */
@@ -253,7 +255,12 @@ record Some<T>(T value) implements Maybe<T> {
         Objects.requireNonNull(calculation);
         return other.flatMap(b -> calculation.apply(value, b)).or(this);
     }
-
+    
+    @Override
+    public boolean contains(T candidate) {
+        return value.equals(candidate);
+    }
+    
     @Override
     public Optional<T> toOptional() {
         return Optional.of(value);
@@ -401,7 +408,12 @@ record None<T>() implements Maybe<T> {
         Objects.requireNonNull(other);
         return other;
     }
-
+    
+    @Override
+    public boolean contains(T candidate) {
+        return false;
+    }
+    
     @Override
     public Optional<T> toOptional() {
         return Optional.empty();

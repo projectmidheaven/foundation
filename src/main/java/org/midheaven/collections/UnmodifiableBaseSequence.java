@@ -17,11 +17,11 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
 
-final class UnmodifiableSequence<T> extends AbstractSequence<T> {
+final class UnmodifiableBaseSequence<T> extends AbstractBaseSequence<T> {
     
     private final Sequence<T> original;
     
-    public UnmodifiableSequence(Sequence<T> original) {
+    public UnmodifiableBaseSequence(Sequence<T> original) {
         this.original = original;
     }
     

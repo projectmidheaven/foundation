@@ -4,11 +4,11 @@ import org.midheaven.math.Int;
 
 import java.util.function.IntFunction;
 
-class ReadOnlySingleSequence<T> extends AbstractSequence<T>{
+class ReadOnlySingleBaseSequence<T> extends AbstractBaseSequence<T> {
     
     final T element;
     
-    ReadOnlySingleSequence(T element){
+    ReadOnlySingleBaseSequence(T element){
         this.element = element;
     }
     

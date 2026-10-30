@@ -10,9 +10,9 @@ import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
 
-class ResizableSequenceListWrapper<T>  extends EditableListSequence<T> implements ResizableSequence<T> {
+class ResizableBaseSequenceListWrapper<T>  extends EditableListBaseSequence<T> implements ResizableSequence<T> {
 
-	ResizableSequenceListWrapper(List<T> original){
+	ResizableBaseSequenceListWrapper(List<T> original){
 		super(original);
 	}
 	
@@ -33,7 +33,7 @@ class ResizableSequenceListWrapper<T>  extends EditableListSequence<T> implement
 	}
 
 	public ResizableSequence<T> reversed() {
-		return new ResizableSequenceListWrapper<T>(original.reversed());
+		return new ResizableBaseSequenceListWrapper<T>(original.reversed());
 	}
 
 	@Override
@@ -62,7 +62,7 @@ class ResizableSequenceListWrapper<T>  extends EditableListSequence<T> implement
 
 	@Override
 	public ResizableSequence<T> subSequence(int fromIndex, int toIndex) {
-		return new ResizableSequenceListWrapper<T>(original.subList(fromIndex, toIndex));
+		return new ResizableBaseSequenceListWrapper<T>(original.subList(fromIndex, toIndex));
 	}
 	
 	@Override

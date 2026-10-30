@@ -21,8 +21,13 @@ final class InvertedRational implements Rational {
     
     @Override
     public boolean equals(Object other) {
-        return other instanceof InvertedRational inv
-            && this.denominator == inv.denominator;
+        if (other instanceof InvertedRational inv) {
+            return this.denominator == inv.denominator;
+        }
+        
+        return other instanceof Rational r
+            && r.numerator().isOne()
+            && r.denominator().isEqualTo(this.denominator);
     }
     
     @Override
@@ -110,6 +115,29 @@ final class InvertedRational implements Rational {
         return false;
     }
     
+    @Override
+    public @NotNullable Rational raisedTo(int exponent) {
+        if (exponent == 0){
+            return Rational.ONE;
+        } else if (exponent < 0){
+            return invert().raisedTo(-exponent);
+        } else {
+            return Rational.super.raisedTo(exponent);
+        }
+    }
+    
+    @Override
+    public @NotNullable Rational raisedTo(@NotNullable Rational exponent) {
+        if (exponent.isWhole()){
+            return raisedTo(exponent.toInt());
+        } else if (this.denominator < 0){
+            throw ArithmeticExceptions.raiseNegative();
+        } else if (exponent.isNegative()){
+            return invert().raisedTo(exponent);
+        } else {
+            return DynamicRational.of(Int.ONE, Int.of(denominator)).reduce().raisedTo(exponent);
+        }
+    }
     
     @Override
     public Rational increment() {
@@ -122,7 +150,6 @@ final class InvertedRational implements Rational {
 
     }
     
-    
     @Override
     public Rational decrement() {
         try {
@@ -131,7 +158,6 @@ final class InvertedRational implements Rational {
             return DynamicRational.from(this).decrement();
         }
     }
-    
     
     @Override
     public int compareTo(long other) {

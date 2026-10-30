@@ -12,12 +12,12 @@ import java.util.ListIterator;
 import java.util.Objects;
 import java.util.function.IntFunction;
 
-final class RepeatedSequence<T> extends AbstractSequence<T> {
+final class RepeatedBaseSequence<T> extends AbstractBaseSequence<T> {
 
     private final Int count;
     private final T element;
 
-    public RepeatedSequence(T element, Int count) {
+    public RepeatedBaseSequence(T element, Int count) {
         this.element = element;
         this.count = count;
     }
@@ -29,9 +29,9 @@ final class RepeatedSequence<T> extends AbstractSequence<T> {
     
     @Override
     public boolean containsAll(Iterable<? extends T> all){
-         if (all instanceof RepeatedSequence<?> other) {
+         if (all instanceof RepeatedBaseSequence<?> other) {
              return Objects.equals(this.element, other.element);
-         } else if (all instanceof ReadOnlySingleSequence<?> other) {
+         } else if (all instanceof ReadOnlySingleBaseSequence<?> other) {
              return Objects.equals(this.element, other.element);
          } else if (all instanceof SingleDistinctAssortment<?> other) {
              return Objects.equals(this.element, other.element);
@@ -94,12 +94,12 @@ final class RepeatedSequence<T> extends AbstractSequence<T> {
 
     @Override
     public Sequence<T> subSequence(int fromIndex, int toIndex) {
-        return new RepeatedSequence<>(element, Int.of(toIndex - fromIndex));
+        return new RepeatedBaseSequence<>(element, Int.of(toIndex - fromIndex));
     }
 
     @Override
     public Sequence<T> subSequence(Int fromIndex, Int toIndex) {
-        return new RepeatedSequence<>(element, toIndex.minus(fromIndex));
+        return new RepeatedBaseSequence<>(element, toIndex.minus(fromIndex));
     }
 
     @Override

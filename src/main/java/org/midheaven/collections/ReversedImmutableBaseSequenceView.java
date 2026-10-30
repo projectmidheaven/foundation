@@ -7,11 +7,11 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-class ReversedImmutableSequenceView<T> extends AbstractSequence<T> {
+class ReversedImmutableBaseSequenceView<T> extends AbstractBaseSequence<T> {
 
 	Sequence<T> original;
 
-	public ReversedImmutableSequenceView(Sequence<T> original) {
+	public ReversedImmutableBaseSequenceView(Sequence<T> original) {
 		this.original = original;
 	}
 

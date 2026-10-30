@@ -7,12 +7,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.Predicate;
 
-class FilterSequenceView<T> extends AbstractSequence<T> {
+class FilterBaseSequenceView<T> extends AbstractBaseSequence<T> {
 
     private final Sequence<T> original;
     private final Predicate<T> predicate;
 
-    public FilterSequenceView(Sequence<T> original, Predicate<T> predicate) {
+    public FilterBaseSequenceView(Sequence<T> original, Predicate<T> predicate) {
         this.original = original;
         this.predicate = predicate;
     }

@@ -9,11 +9,11 @@ import java.util.Spliterator;
 import java.util.function.Consumer;
 import java.util.function.IntFunction;
 
-class ReadOnlyListSequence<T> extends AbstractSequence<T> {
+class ReadOnlyListBaseSequence<T> extends AbstractBaseSequence<T> {
 
     protected final List original;
 
-    ReadOnlyListSequence(List<? extends T> original){
+    ReadOnlyListBaseSequence(List<? extends T> original){
         this.original = original;
     }
     
@@ -113,7 +113,7 @@ class ReadOnlyListSequence<T> extends AbstractSequence<T> {
 
     @Override
     public Sequence<T> subSequence(int fromIndex, int toIndex) {
-        return new ReadOnlyListSequence<>(original.subList(fromIndex, toIndex));
+        return new ReadOnlyListBaseSequence<>(original.subList(fromIndex, toIndex));
     }
 
 }

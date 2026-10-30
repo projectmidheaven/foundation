@@ -10,12 +10,12 @@ import java.util.Objects;
 import java.util.function.Function;
 
 
-final class TransformSequenceView<O, T> extends AbstractSequence<T>{
+final class TransformBaseSequenceView<O, T> extends AbstractBaseSequence<T> {
 
     final Sequence<O> original;
     final Function<O, T> transformation;
 
-    TransformSequenceView( Sequence<O> original, Function<O, T> transformation){
+    TransformBaseSequenceView(Sequence<O> original, Function<O, T> transformation){
         this.original = original;
         this.transformation = transformation;
     }
@@ -79,7 +79,7 @@ final class TransformSequenceView<O, T> extends AbstractSequence<T>{
     }
 
     public <R> Sequence<R> map(Function<T, R> transform) {
-        return new TransformSequenceView<>(original, transformation.andThen(transform));
+        return new TransformBaseSequenceView<>(original, transformation.andThen(transform));
     }
 
     @Override
@@ -104,17 +104,17 @@ final class TransformSequenceView<O, T> extends AbstractSequence<T>{
 
     @Override
     public Sequence<T> subSequence(int fromIndex, int toIndex) {
-        return new TransformSequenceView<>(original.subSequence(fromIndex, toIndex), transformation);
+        return new TransformBaseSequenceView<>(original.subSequence(fromIndex, toIndex), transformation);
     }
 
     @Override
     public Sequence<T> subSequence(Int fromIndex, Int toIndex) {
-        return new TransformSequenceView<>(original.subSequence(fromIndex, toIndex), transformation);
+        return new TransformBaseSequenceView<>(original.subSequence(fromIndex, toIndex), transformation);
     }
 
     @Override
     public Sequence<T> reversed() {
-        return new TransformSequenceView<>(original.reversed(),transformation);
+        return new TransformBaseSequenceView<>(original.reversed(),transformation);
     }
 
     @Override

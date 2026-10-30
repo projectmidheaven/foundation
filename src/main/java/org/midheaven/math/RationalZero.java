@@ -1,5 +1,6 @@
 package org.midheaven.math;
 
+import org.midheaven.lang.NotNullable;
 import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
@@ -165,6 +166,13 @@ final class RationalZero implements Rational{
         return this;
     }
     
+    @Override
+    public @NotNullable Rational raisedTo(@NotNullable Rational exponent) {
+        if (exponent.isZero()){
+            return Rational.ONE; // 0^0 = 1 per definition
+        }
+        return this;
+    }
     
     @Override
     public Rational increment() {

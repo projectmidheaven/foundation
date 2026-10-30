@@ -243,6 +243,36 @@ public sealed interface Rational extends Numeric, Ordered<Rational>, LongOrdered
         return DynamicRational.of(numerator().raisedTo(exponent), denominator().raisedTo(exponent)).reduce();
     }
     
+    default  @NotNullable Rational raisedTo(@NotNullable Rational exponent) {
+        if (exponent.isWhole()){
+            return raisedTo(exponent.toInt());
+        } else if (this.isNegative()){
+            throw ArithmeticExceptions.raiseNegative();
+        }
+        
+        if (exponent.equals(Rational.of(1,2))){
+            var n = Math.sqrt(this.numerator().toDouble());
+            var d = Math.sqrt(this.denominator().toDouble());
+            
+            if (n % 1 == 0 && d % 1 == 0) {
+                return Rational.from(n).over(Rational.from(d));
+            } else {
+                return Rational.from(n / d);
+            }
+        } else if (exponent.equals(Rational.of(1,3))){
+            var n = Math.cbrt(this.numerator().toDouble());
+            var d = Math.cbrt(this.denominator().toDouble());
+            
+            if (n % 1 == 0 && d % 1 == 0) {
+                return Rational.from(n).over(Rational.from(d));
+            } else {
+                return Rational.from(n / d);
+            }
+        }
+        
+        return Objects.requireNonNull(Rational.from(Math.pow(this.toDouble(), exponent.toDouble())));
+    }
+    
     default boolean isNegativeOne() {
         return numerator().isNegativeOne() && denominator().isOne();
     }

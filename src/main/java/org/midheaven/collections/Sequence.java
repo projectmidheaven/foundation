@@ -137,7 +137,7 @@ public interface Sequence<T> extends Assortment<T> {
 	 * @return the result of reversed
 	 */
 	default Sequence<T> reversed() {
-		return new ReversedImmutableSequenceView<>(this);
+		return new ReversedImmutableBaseSequenceView<>(this);
 	}
 	
 	/**
@@ -185,7 +185,7 @@ public interface Sequence<T> extends Assortment<T> {
 	 * @return the result of map
 	 */
 	default <R> Sequence<R> map(Function<T, R> transform) {
-		return new TransformSequenceView<>(this, transform);
+		return new TransformBaseSequenceView<>(this, transform);
 	}
 	/**
 	 * Performs filter.
@@ -199,7 +199,7 @@ public interface Sequence<T> extends Assortment<T> {
 	 * @return the result of filter
 	 */
 	default Sequence<T> filter(Predicate<T> predicate){
-		return new FilterSequenceView<>(this, predicate);
+		return new FilterBaseSequenceView<>(this, predicate);
 	}
 	
 	/**

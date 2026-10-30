@@ -7,7 +7,7 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 
-class ReadOnlySubsequenceView<T> extends AbstractSequence<T> {
+class ReadOnlySubsequenceView<T> extends AbstractBaseSequence<T> {
 
 	final Sequence<T> original;
 	final Int fromIndex;
@@ -103,7 +103,7 @@ class ReadOnlySubsequenceView<T> extends AbstractSequence<T> {
 
 	@Override
 	public Sequence<T> reversed() {
-		return new ReversedImmutableSequenceView<>(this);
+		return new ReversedImmutableBaseSequenceView<>(this);
 	}
 
 	@Override

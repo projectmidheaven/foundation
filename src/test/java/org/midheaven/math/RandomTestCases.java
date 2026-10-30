@@ -49,6 +49,9 @@ public class RandomTestCases {
 
     @Test
     public void randomRationalsGeneration(){
+        
+        Rational.of(500000).over(Rational.TEN.raisedTo(2));
+        
         var a = RandomGeneratorProvider.secure().rationals().next();
 
         assertNotNull(a);

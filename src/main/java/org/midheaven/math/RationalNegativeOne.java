@@ -1,5 +1,6 @@
 package org.midheaven.math;
 
+import org.midheaven.lang.NotNullable;
 import org.midheaven.lang.ValueClass;
 
 import java.math.BigDecimal;
@@ -146,6 +147,12 @@ final class RationalNegativeOne implements Rational{
     }
     
     @Override
+    public Rational minus( Rational other) {
+        // -1 - n/d <=> -(d+n)/ d
+        return other.denominator().plus(other.numerator()).negate().over(other.denominator());
+    }
+    
+    @Override
     public Rational invert() {
         return this;
     }
@@ -159,5 +166,23 @@ final class RationalNegativeOne implements Rational{
     @Override
     public Rational times( Rational other) {
         return other.negate();
+    }
+    
+    public @NotNullable Rational raisedTo(int exponent) {
+        // (-1)^n = 1 if n is even, and -1 if n is odd
+        if (exponent % 2 == 0){
+            return Rational.ONE;
+        } else {
+            return this;
+        }
+    }
+    
+    @Override
+    public @NotNullable Rational raisedTo(@NotNullable Rational exponent) {
+        if (exponent.isWhole()){
+            return raisedTo(exponent.toInt());
+        } else {
+            throw ArithmeticExceptions.raiseNegative();
+        }
     }
 }

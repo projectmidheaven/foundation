@@ -134,6 +134,8 @@ final class DynamicRational implements Rational{
         return DynamicRational.of(numerator.minus(denominator), denominator);
     }
     
+  
+    
     @Override
     public int compareTo(long other) {
         if (other == 0){

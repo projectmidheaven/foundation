@@ -18,4 +18,8 @@ public class ArithmeticExceptions {
         return new ArithmeticException("Cannot take the square root of a negative");
     }
     
+    public static ArithmeticException raiseNegative(){
+        return new ArithmeticException("Cannot raise a negative value to a non integer power");
+    }
+    
 }

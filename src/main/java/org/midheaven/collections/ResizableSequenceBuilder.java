@@ -26,9 +26,9 @@ public class ResizableSequenceBuilder{
 	 */
 	public <U> ResizableSequence<U> empty(){
 		if (size == null){
-			return new ResizableSequenceListWrapper<U>(new LinkedList<>());
+			return new ResizableBaseSequenceListWrapper<U>(new LinkedList<>());
 		}
-		return new ResizableSequenceListWrapper<U>(new ArrayList<>(size.intValue()));
+		return new ResizableBaseSequenceListWrapper<U>(new ArrayList<>(size.intValue()));
 	}
 
 	/**
@@ -43,7 +43,7 @@ public class ResizableSequenceBuilder{
 	 * @return the result of of
 	 */
 	public <U> ResizableSequence<U> of(U ... values){
-		return new ResizableSequenceListWrapper<U>(new ArrayList<>(Arrays.asList(values)));
+		return new ResizableBaseSequenceListWrapper<U>(new ArrayList<>(Arrays.asList(values)));
 	}
 
 	/**
@@ -56,7 +56,7 @@ public class ResizableSequenceBuilder{
 		if (size == null) {
 			return empty();
 		}
-		return new ResizableSequenceListWrapper<U>(new ArrayList<>(Collections.nCopies(size.intValue(), value)));
+		return new ResizableBaseSequenceListWrapper<U>(new ArrayList<>(Collections.nCopies(size.intValue(), value)));
 	}
 
 	/**
@@ -72,7 +72,7 @@ public class ResizableSequenceBuilder{
 		return AssortmentSupport.<T, List<T>, ResizableSequence<T>>from(
 				origin,
 				c -> c.isEmpty() ? new LinkedList<>() : new ArrayList<>(c),
-				ResizableSequenceListWrapper::new
+				ResizableBaseSequenceListWrapper::new
 		);
 
 	}

@@ -30,7 +30,6 @@ final class Int32 implements Int {
         Objects.requireNonNull(other);
         return DynamicRational.of(this, other);
     }
-
    
     /**
      * Performs over.

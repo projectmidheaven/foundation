@@ -45,7 +45,7 @@ public class SequenceBuilder {
 	 * @return the result of empty
 	 */
 	public <U> Sequence<U> empty(){
-		return EmptySequence.instance();
+		return EmptyBaseSequence.instance();
 	}
 	
 	/**
@@ -54,7 +54,7 @@ public class SequenceBuilder {
 	 * @return the result of of
 	 */
 	public <U> Sequence<U> of(U value){
-		return new ReadOnlySingleSequence<>(value);
+		return new ReadOnlySingleBaseSequence<>(value);
 	}
 	
 	/**
@@ -86,7 +86,7 @@ public class SequenceBuilder {
 		if (values == null || values.length == 0){
 			return empty();
 		} else if (values.length == 1){
-			return new ReadOnlySingleSequence<>(values[0]);
+			return new ReadOnlySingleBaseSequence<>(values[0]);
 		}
 		return new ReadOnlyArrayList<>(values);
 	}
@@ -100,9 +100,9 @@ public class SequenceBuilder {
 	public <U> Sequence<U> repeat(U value){
 		// no size means 0 size not editable
 		if (size == null) {
-			return EmptySequence.instance();
+			return EmptyBaseSequence.instance();
 		}
-		return new RepeatedSequence<>(value, Int.of(size));
+		return new RepeatedBaseSequence<>(value, Int.of(size));
 	}
 
 	/***
@@ -114,8 +114,8 @@ public class SequenceBuilder {
 	public <T> Sequence<T> immutable(EditableSequence<T> origin){
 		if (origin == null || origin.isEmpty()){
 			return empty();
-		} else if (origin instanceof EditableListSequence<T> editableSequenceListWrapper){
-			return new ReadOnlyListSequence<>(editableSequenceListWrapper.original);
+		} else if (origin instanceof EditableListBaseSequence<T> editableSequenceListWrapper){
+			return new ReadOnlyListBaseSequence<>(editableSequenceListWrapper.original);
 		} else if (origin instanceof ArrayWrapper<T> array){
 			return new ReadOnlyArrayList<>(array.array);
 		}
@@ -131,8 +131,8 @@ public class SequenceBuilder {
 	public <T> Sequence<T> from(Iterable<? extends T> origin){
 		if (origin == null || !origin.iterator().hasNext() ) {
 			return empty();
-		} else if (origin instanceof ReadOnlyListSequence<? extends T> immutableSequenceListWrapper){
-			return new ReadOnlyListSequence<>(immutableSequenceListWrapper.original);
+		} else if (origin instanceof ReadOnlyListBaseSequence<? extends T> immutableSequenceListWrapper){
+			return new ReadOnlyListBaseSequence<>(immutableSequenceListWrapper.original);
 		} else if (origin instanceof ArrayWrapper<? extends T> array){
 			return new ReadOnlyArrayList<>(array.array);
 		} else if (origin instanceof Sequence<? extends T> sequence && sequence.isEmpty()){
@@ -142,7 +142,7 @@ public class SequenceBuilder {
 		return AssortmentSupport.<T, List<T>, Sequence<T>>from(
 				origin,
 				c -> c.isEmpty() ? new LinkedList<>() : new ArrayList<>(c),
-				ResizableSequenceListWrapper::new
+				ResizableBaseSequenceListWrapper::new
 		);
 
 	}

@@ -104,6 +104,11 @@ final class RationalOne implements Rational{
         return true;
     }
     
+    @Override
+    public @NotNullable Rational raisedTo(@NotNullable Rational exponent) {
+        return this;
+    }
+    
     
     @Override
     public Rational increment() {
@@ -158,7 +163,14 @@ final class RationalOne implements Rational{
     
     @Override
     public Rational plus( Rational other) {
+        // 1 + r <=> r++
         return other.increment();
+    }
+    
+    @Override
+    public Rational minus( Rational other) {
+        // 1 - n/d <=> (d-n)/ d
+        return other.denominator().minus(other.numerator()).over(other.denominator());
     }
     
     @Override

@@ -2,6 +2,7 @@ package org.midheaven.lang.reflection;
 
 import org.midheaven.lang.Maybe;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -101,5 +102,12 @@ final class MethodBaseProperty implements Property {
             );
         }
 
+    }
+    
+    @Override
+    public <A extends Annotation> Maybe<A> resolve(Class<A> annotationType) {
+        return Maybe.of(field).map(it -> it.getAnnotation(annotationType))
+            .orGet(() ->   Maybe.of(getter).map(it -> it.getAnnotation(annotationType)))
+            .orGet(() ->   Maybe.of(setter).map(it -> it.getAnnotation(annotationType)));
     }
 }

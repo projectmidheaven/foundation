@@ -83,7 +83,7 @@ public interface Array<T> extends EditableSequence<T> , RandomAccess {
 
 }
 
-class EmptyArray<T> extends EmptySequence<T> implements Array<T> {
+class EmptyArray<T> extends EmptyBaseSequence<T> implements Array<T> {
 
 	@SuppressWarnings("rawtypes")
 	private static final EmptyArray ME = new EmptyArray();
@@ -207,7 +207,7 @@ final class ArrayWrapper<T>  extends ReadOnlyArrayList<T> implements Array<T> {
 	}
 	@Override
 	public EditableSequence<T> reversed() {
-		return new ReversedEditableSequenceView<>(this);
+		return new ReversedEditableBaseSequenceView<>(this);
 	}
 
 

@@ -8,9 +8,9 @@ import java.util.List;
 /**
  * Wrapper for Editable Sequence List.
  */
-class EditableListSequence<T>  extends ReadOnlyListSequence<T> implements EditableSequence<T> {
+class EditableListBaseSequence<T>  extends ReadOnlyListBaseSequence<T> implements EditableSequence<T> {
 
-	EditableListSequence(List<T> original){
+	EditableListBaseSequence(List<T> original){
 		super (original);
 	}
 
@@ -24,11 +24,11 @@ class EditableListSequence<T>  extends ReadOnlyListSequence<T> implements Editab
 
 	@Override
 	public EditableSequence<T> subSequence(int fromIndex, int toIndex) {
-		return new EditableListSequence<T>(original.subList(fromIndex, toIndex));
+		return new EditableListBaseSequence<T>(original.subList(fromIndex, toIndex));
 	}
 
 	public EditableSequence<T> reversed() {
-		return new EditableListSequence<T>(original.reversed());
+		return new EditableListBaseSequence<T>(original.reversed());
 	}
 	
 }

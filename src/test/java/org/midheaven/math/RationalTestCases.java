@@ -6,6 +6,7 @@ import org.midheaven.collections.Enumerable;
 import org.midheaven.collections.Sequence;
 
 import java.math.BigInteger;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -52,6 +53,12 @@ public class RationalTestCases {
         assertEquals(b, b.minus(Rational.ZERO));
         assertEquals(b.negate(), Rational.ZERO.minus(b));
         assertEquals(Rational.of(3, 221), a.minus(b));
+        assertEquals(Rational.of(9, 13), Rational.ONE.minus(a));
+        assertEquals(Rational.of(17, 13), Rational.ONE.minus(a.negate()));
+        assertEquals(Rational.of(12, 17), Rational.ONE.minus(b));
+        assertEquals(Rational.of(-17, 13), Rational.NEGATIVE_ONE.minus(a));
+        assertEquals(Rational.of(-9, 13), Rational.NEGATIVE_ONE.minus(a.negate()));
+        assertEquals(Rational.of(-22, 17), Rational.NEGATIVE_ONE.minus(b));
     }
 
     @Test
@@ -111,11 +118,53 @@ public class RationalTestCases {
     }
     
     @Test
-    public void raiseToPowerIsCorrect(){
-        var a = Rational.of(2, 11);
+    public void raiseToIntegerPowerIsCorrect(){
+        record Scenario(Rational value, int power, Rational result){}
         
-        assertEquals( Rational.of(4, 121) , a.raisedTo(2));
-        assertEquals( Rational.of(121, 4) , a.raisedTo(-2));
+        var list = List.of(
+            new Scenario(Rational.ZERO, 0,Rational.ONE),
+            new Scenario(Rational.ONE, 2,Rational.ONE),
+            new Scenario(Rational.NEGATIVE_ONE, 2,Rational.ONE),
+            new Scenario(Rational.NEGATIVE_ONE, 3,Rational.NEGATIVE_ONE),
+            new Scenario(Rational.of(2, 11), 2,Rational.of(4, 121)),
+            new Scenario(Rational.of(1, 10), 2,Rational.of(1, 100)),
+            new Scenario(Rational.of(1, -10), 2,Rational.of(1, 100))
+        );
+        
+        for (var s : list){
+            assertEquals( s.result , s.value.raisedTo(s.power));
+            assertEquals( s.result.invert() , s.value.raisedTo(-s.power));
+        }
+        
+    }
+    
+    @Test
+    public void raiseToRationalPowerIsCorrect(){
+        record Scenario(Rational value, Rational power, Rational result){}
+        
+        var list = List.of(
+            new Scenario(Rational.ZERO, Rational.ZERO,Rational.ONE),
+            new Scenario(Rational.ONE, Rational.of(2),Rational.ONE),
+            new Scenario(Rational.NEGATIVE_ONE, Rational.of(2),Rational.ONE),
+            new Scenario(Rational.NEGATIVE_ONE, Rational.of(3),Rational.NEGATIVE_ONE),
+            new Scenario(Rational.of(2, 11), Rational.of(2),Rational.of(4, 121)),
+            new Scenario(Rational.of(1, 10), Rational.of(2),Rational.of(1, 100)),
+            
+            new Scenario(Rational.ZERO, Rational.of(1, 2),Rational.ZERO),
+            new Scenario(Rational.ONE, Rational.of(1, 2),Rational.ONE),
+
+            new Scenario(Rational.of(4, 121), Rational.of(1, 2),Rational.of(2, 11)),
+            new Scenario(Rational.of(1, 4), Rational.of(1, 2),Rational.of(1, 2))
+
+        );
+        
+        for (var s : list){
+            assertEquals( s.result , s.value.raisedTo(s.power), s.value + " raise to " + s.power + " is incorrect");
+        }
+        
+        assertThrows(ArithmeticException.class, () -> Rational.NEGATIVE_ONE.raisedTo(Rational.of(1, 2)));
+        assertThrows(ArithmeticException.class, () ->Rational.of(1, -10).raisedTo(Rational.of(1, 2)));
+        assertThrows(ArithmeticException.class, () ->Rational.of(2, -3).raisedTo(Rational.of(1, 2)));
     }
     
     @Test

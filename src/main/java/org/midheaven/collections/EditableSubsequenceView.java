@@ -37,6 +37,6 @@ final class EditableSubsequenceView<T> extends ReadOnlySubsequenceView<T> implem
 
 	@Override
 	public EditableSequence<T> reversed() {
-		return new ReversedEditableSequenceView<>(this);
+		return new ReversedEditableBaseSequenceView<>(this);
 	}
 }
