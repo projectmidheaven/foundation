@@ -17,11 +17,11 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
 
-final class UnmodifiableBaseSequence<T> extends AbstractBaseSequence<T> {
+final class UnmodifiableSequenceDecorator<T> extends AbstractBaseSequence<T> {
     
     private final Sequence<T> original;
     
-    public UnmodifiableBaseSequence(Sequence<T> original) {
+    public UnmodifiableSequenceDecorator(Sequence<T> original) {
         this.original = original;
     }
     
@@ -169,6 +169,11 @@ final class UnmodifiableBaseSequence<T> extends AbstractBaseSequence<T> {
     @Override
     public Spliterator<T> spliterator() {
         return original.spliterator();
+    }
+    
+    @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
     }
     
     @Override

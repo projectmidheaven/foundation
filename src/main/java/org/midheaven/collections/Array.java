@@ -152,6 +152,11 @@ final class ArrayWrapper<T>  extends ReadOnlyArrayList<T> implements Array<T> {
 	}
 	
 	
+	@Override
+	public Sequence<T> toUnmodifiable() {
+		return new UnmodifiableSequenceDecorator(this);
+	}
+	
 	@SuppressWarnings("unchecked")
 	@Override
 	public Maybe<T> setAt(int index, T element) {

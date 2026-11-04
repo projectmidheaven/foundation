@@ -14,11 +14,16 @@ class EmptyDistinctAssortment<T> extends AbstractDistinctAssortment<T> {
     public static <S> DistinctAssortment<S> instance(){
         return ME;
     }
-
+    
 
     @Override
     public boolean containsAll(Iterable<? extends T> all){
         return false;
+    }
+    
+    @Override
+    public DistinctAssortment<T> toUnmodifiable() {
+        return this;
     }
     
     @Override

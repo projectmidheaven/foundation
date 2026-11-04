@@ -19,6 +19,11 @@ class ImmutableEmptyAssociation<K,V> implements Association<K,V>{
     private ImmutableEmptyAssociation(){}
     
     @Override
+    public Association<K, V> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public boolean containsKey(Object key) {
         return false;
     }

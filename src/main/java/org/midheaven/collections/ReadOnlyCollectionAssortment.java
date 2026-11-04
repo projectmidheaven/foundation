@@ -16,6 +16,11 @@ class ReadOnlyCollectionAssortment<T> implements Assortment<T>{
     }
     
     @Override
+    public Assortment<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public boolean contains(T candidate) {
         return original.contains(candidate);
     }

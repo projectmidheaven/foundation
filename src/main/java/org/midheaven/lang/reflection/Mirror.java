@@ -6,6 +6,7 @@ import org.midheaven.collections.Sequence;
 import org.midheaven.lang.Maybe;
 import org.midheaven.lang.NotNullable;
 
+import java.lang.annotation.Annotation;
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
@@ -98,7 +99,17 @@ public class Mirror<T> {
     Mirror(Class<T> type) {
         this.type = type;
     }
-
+    
+    /**
+     * Resolves and return the given annotation
+     * @param annotationType the annotation to resolve
+     * @return empty if not present
+     * @param <A> the annotation type
+     */
+    public <A extends Annotation> Maybe<A> resolve(Class<A> annotationType){
+        return Maybe.of(type.getAnnotation(annotationType));
+    }
+    
     public @NotNullable Assortment<Class<?>> superInterfaces() {
         return Sequence.builder().of(type.getInterfaces());
     }

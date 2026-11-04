@@ -17,7 +17,7 @@ public interface EditableSequence<T> extends Sequence<T> {
 	 * @return an unmodifiable view of this {@link EditableSequence}
 	 */
 	default Sequence<T> toUnmodifiable(){
-		return new UnmodifiableBaseSequence<>(this);
+		return new UnmodifiableSequenceDecorator<>(this);
 	}
 	
 	/**

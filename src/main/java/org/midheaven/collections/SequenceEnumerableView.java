@@ -11,6 +11,11 @@ class SequenceEnumerableView<T> extends AbstractEnumerableView<T> implements Seq
         super(original);
     }
     
+    @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
     /**
      * Returns get At.
      * @param index the index value

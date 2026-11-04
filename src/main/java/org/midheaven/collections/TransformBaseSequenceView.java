@@ -81,7 +81,12 @@ final class TransformBaseSequenceView<O, T> extends AbstractBaseSequence<T> {
     public <R> Sequence<R> map(Function<T, R> transform) {
         return new TransformBaseSequenceView<>(original, transformation.andThen(transform));
     }
-
+    
+    @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
     @Override
     public Maybe<T> getAt(int index) {
         return original.getAt(index).map(transformation::apply);

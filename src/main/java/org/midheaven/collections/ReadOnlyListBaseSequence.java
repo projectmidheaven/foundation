@@ -18,6 +18,11 @@ class ReadOnlyListBaseSequence<T> extends AbstractBaseSequence<T> {
     }
     
     @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public ListIterator<T> iterator() {
         return original.listIterator();
     }

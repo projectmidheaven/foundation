@@ -17,6 +17,11 @@ class ReadonlyMapAssociation<K, V> extends AbstractBaseAssociation<K,V> {
     }
     
     @Override
+    public Association<K, V> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public boolean containsKey(Object key) {
         return original.containsKey(key);
     }

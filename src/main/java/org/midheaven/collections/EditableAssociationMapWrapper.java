@@ -8,7 +8,12 @@ class EditableAssociationMapWrapper<K, V> extends ReadonlyMapAssociation<K,V> im
     EditableAssociationMapWrapper(Map<K,V> original){
         super(original);
     }
-
+    
+    @Override
+    public Association<K, V> toUnmodifiable() {
+        return new UnmodifiableAssociation<>(this);
+    }
+    
     @Override
     public final boolean setValue(K key, V value) {
         if(containsKey(key)){

@@ -15,7 +15,12 @@ final class ResizableSetAssortment<T> extends AbstractDistinctAssortment<T> impl
 	ResizableSetAssortment(Set<T> original){
 		this.original = original;
 	}
-
+	
+	@Override
+	public DistinctAssortment<T> toUnmodifiable() {
+		return new UnmodifiableDistinctAssortmentDecorator<>(this);
+	}
+	
 	protected Collection<T> original() {
 		return this.original;
 	}

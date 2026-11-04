@@ -16,6 +16,11 @@ final class EditableSubsequenceView<T> extends ReadOnlySubsequenceView<T> implem
 	}
 	
 	@Override
+	public Sequence<T> toUnmodifiable() {
+		return new UnmodifiableSequenceDecorator<>(this);
+	}
+	
+	@Override
 	public Maybe<T> setAt(Int index, T element) {
 		return ((EditableSequence<T>) original).setAt(index.plus(fromIndex), element);
 	}

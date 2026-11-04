@@ -19,7 +19,12 @@ class EmptyBaseSequence<T> extends AbstractBaseSequence<T> {
 	public static <X> EmptyBaseSequence<X> instance() {
 		return ME;
 	}
-
+	
+	@Override
+	public Sequence<T> toUnmodifiable() {
+		return this;
+	}
+	
 	@Override
 	public Maybe<T> getAt(int index) {
 		return Maybe.none();

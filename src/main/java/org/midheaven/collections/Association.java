@@ -64,6 +64,11 @@ public interface Association<K,V> extends Assortment<Association.Entry<K,V>> {
     }
     
     /**
+     *{@inheritDoc}
+     */
+    Association<K,V> toUnmodifiable();
+    
+    /**
      * Determines if this {@code Association} contains the given key
      * @param key the key to test
      * @return {@code true} if the key is contained in the {@code Association}, {@code false} otherwise.

@@ -26,7 +26,26 @@ public class EnumerableTestCases {
         assertEquals(Maybe.none(), Sequence.builder().of(null,null,1).first());
         assertEquals(Maybe.none(), Sequence.builder().of(null,1).first());
     }
-
+    
+    @Test
+    public void enumerableMax(){
+        var possibleMax = assortment.concat(Enumerable.single(null)).max(Comparator.naturalOrder());
+        
+        assertTrue(possibleMax.isPresent());
+        assertEquals(3, possibleMax.get());
+        
+    }
+    
+    @Test
+    public void enumerableMin(){
+        var possibleMin = assortment.concat(Enumerable.single(null)).min(Comparator.naturalOrder());
+        
+        assertTrue(possibleMin.isPresent());
+        assertEquals(1, possibleMin.get());
+        
+    }
+    
+    
     @Test
     public void enumerableFilter(){
         var possibleFirst  = Sequence.builder().of(1,2,3,4,5,6,7,8,9)

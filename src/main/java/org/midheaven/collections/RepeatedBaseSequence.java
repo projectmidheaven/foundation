@@ -16,8 +16,8 @@ final class RepeatedBaseSequence<T> extends AbstractBaseSequence<T> {
 
     private final Int count;
     private final T element;
-
-    public RepeatedBaseSequence(T element, Int count) {
+    
+    RepeatedBaseSequence(T element, Int count) {
         this.element = element;
         this.count = count;
     }
@@ -54,7 +54,12 @@ final class RepeatedBaseSequence<T> extends AbstractBaseSequence<T> {
     public boolean isEmpty() {
         return false;
     }
-
+    
+    @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
     @Override
     public Maybe<T> getAt(int index) {
         if (index >=0 && count.isGreaterThan(index)){

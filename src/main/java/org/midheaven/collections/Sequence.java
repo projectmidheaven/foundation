@@ -28,6 +28,11 @@ public interface Sequence<T> extends Assortment<T> {
 	/**
 	 *{@inheritDoc}
 	 */
+	Sequence<T> toUnmodifiable();
+	
+	/**
+	 *{@inheritDoc}
+	 */
 	default Sequence<T> toSequence() {
 		return this;
 	}
@@ -100,6 +105,15 @@ public interface Sequence<T> extends Assortment<T> {
 		return Maybe.none();
 	}
 	
+	default T firstOrNull() {
+		var iterator =  iterator();
+		if (iterator.hasNext()) {
+			return iterator.next();
+		}
+		return null;
+	}
+	
+	
 	/**
 	 * Performs last.
 	 * @return the result of last
@@ -110,6 +124,14 @@ public interface Sequence<T> extends Assortment<T> {
 			return Maybe.of(reverseIterator.next());
 		}
 		return Maybe.none();
+	}
+	
+	default T lastOrNull() {
+		var reverseIterator = reverseIterator();
+		if (reverseIterator.hasNext()) {
+			return reverseIterator.next();
+		}
+		return null;
 	}
 	
 	/**

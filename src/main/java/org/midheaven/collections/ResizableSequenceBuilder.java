@@ -10,11 +10,8 @@ import java.util.List;
  * Builder for Resizable Sequence instances.
  */
 public class ResizableSequenceBuilder{
-
-
+	
 	private Long size;
-
-	ResizableSequenceBuilder(){}
 
 	ResizableSequenceBuilder(Long size){
 		this.size = size;

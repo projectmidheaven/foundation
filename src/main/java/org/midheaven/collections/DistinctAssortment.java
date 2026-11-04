@@ -11,7 +11,8 @@ import java.util.stream.Collectors;
  * @param <T> type of element in the DistinctAssortment
  */
 public interface DistinctAssortment<T> extends Assortment<T> {
-
+    
+ 
     /**
      * Creates a new builder.
      * @return the result of builder
@@ -19,7 +20,12 @@ public interface DistinctAssortment<T> extends Assortment<T> {
     static DistinctAssortmentBuilder builder(){
         return DistinctAssortmentBuilder.INSTANCE;
     }
-
+    
+    /**
+     * {@inheritDoc}
+     */
+    DistinctAssortment<T> toUnmodifiable();
+    
     /**
      * Returns to Collection.
      * @return the result of toCollection

@@ -29,6 +29,11 @@ final class SingleDistinctAssortment<T> extends AbstractDistinctAssortment<T>{
     }
     
     @Override
+    public DistinctAssortment<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public Set<T> toCollection() {
         return Set.of(element);
     }

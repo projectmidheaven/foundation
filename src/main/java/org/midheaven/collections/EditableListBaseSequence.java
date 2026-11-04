@@ -13,7 +13,12 @@ class EditableListBaseSequence<T>  extends ReadOnlyListBaseSequence<T> implement
 	EditableListBaseSequence(List<T> original){
 		super (original);
 	}
-
+	
+	@Override
+	public Sequence<T> toUnmodifiable() {
+		return new UnmodifiableSequenceDecorator<>(this);
+	}
+	
 	@Override
 	public Maybe<T> setAt(Int index, T element) {
 		if (index.isNegative() || index.isGreaterThan(this.count().minus(1))){

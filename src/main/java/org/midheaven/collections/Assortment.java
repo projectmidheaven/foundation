@@ -13,7 +13,16 @@ import java.util.Collection;
  * @param <T> type of element in the Assortment
  */
 public interface Assortment<T> extends Countable, Enumerable<T> {
-
+	
+	/**
+	 * Returns an unmodifiable {@code Assortment}. If this  {@code Assortment} is already unmodifiable
+	 * return it, otherwise make a copy of this to another unmodifiable {@code Assortment} and return it.
+	 * Event when using unmodifiable types like {@code Assortment}, {@code Sequence} or {@code Association}
+	 * the objet can be cast to a modified underlying version and subvert expected invariants.
+	 * @return
+	 */
+	Assortment<T> toUnmodifiable();
+	
 	/**
 	 * Tests if the given values is contained in this assortment.
 	 * Comparison using {@link Object#equals(Object)} is performed.

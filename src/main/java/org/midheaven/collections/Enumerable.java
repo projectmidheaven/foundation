@@ -666,5 +666,32 @@ public interface Enumerable<T> extends Iterable<T> , Countable {
     default <R> Enumerable<R> ofType(Class<R> type){
         return this.filter(type::isInstance).map(type::cast);
     }
-
+    
+    default Maybe<T> max(Comparator<T> comparator){
+        T max = null;
+        for (var item : this){
+           if (item == null){
+                continue;
+           }
+           if (max == null || comparator.compare(item, max) > 0){
+               max = item;
+           }
+        }
+        return Maybe.of(max);
+    }
+    
+    default Maybe<T> min(Comparator<T> comparator){
+        T min = null;
+        for (var item : this){
+            if (item == null){
+                continue;
+            }
+            if (min == null || comparator.compare(item, min) < 0){
+                min = item;
+            }
+        }
+        return Maybe.of(min);
+    }
+    
+    
 }

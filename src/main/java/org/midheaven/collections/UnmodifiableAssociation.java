@@ -17,12 +17,17 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
 
-final class UnmodifiableAssociation<K, V> implements Association<K, V> {
+class UnmodifiableAssociation<K, V> implements Association<K, V> {
     
     private final Association<K, V> original;
     
     UnmodifiableAssociation(Association<K, V> original) {
         this.original = original;
+    }
+    
+    @Override
+    public Association<K, V> toUnmodifiable() {
+        return this;
     }
     
     @Override

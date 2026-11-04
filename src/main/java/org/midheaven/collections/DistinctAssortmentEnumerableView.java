@@ -25,4 +25,9 @@ package org.midheaven.collections;
      public String toString (){
          return AssortmentSupport.toString(this, '{', '}');
      }
+     
+     @Override
+     public DistinctAssortment<T> toUnmodifiable() {
+         return this;
+     }
  }

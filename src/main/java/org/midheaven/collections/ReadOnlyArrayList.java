@@ -62,6 +62,11 @@ class ReadOnlyArrayList<T> extends AbstractBaseSequence<T> {
     }
     
     @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public Maybe<T> getAt(int index) {
         try {
             return Maybe.of(array[index]);

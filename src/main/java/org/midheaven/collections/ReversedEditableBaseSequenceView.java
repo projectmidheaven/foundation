@@ -14,6 +14,11 @@ class ReversedEditableBaseSequenceView<T> extends ReversedImmutableBaseSequenceV
 	}
 	
 	@Override
+	public Sequence<T> toUnmodifiable() {
+		return new UnmodifiableSequenceDecorator<>(this);
+	}
+	
+	@Override
 	public Maybe<T> setAt(Int index, T element) {
 		return ((EditableSequence<T>)original).setAt(reverseIndex(index), element);
 	}

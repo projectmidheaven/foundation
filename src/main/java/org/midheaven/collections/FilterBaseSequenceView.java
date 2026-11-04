@@ -18,6 +18,11 @@ class FilterBaseSequenceView<T> extends AbstractBaseSequence<T> {
     }
     
     @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public Int indexOf(Object element) {
         IntAccumulator index = new IntAccumulator();
         var enumerator =  this.enumerator();

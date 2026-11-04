@@ -23,7 +23,12 @@ class ReversedImmutableBaseSequenceView<T> extends AbstractBaseSequence<T> {
 	protected Int reverseIndex(Int index){
 		return this.count().minus(index).minus(1);
 	}
-
+	
+	@Override
+	public Sequence<T> toUnmodifiable() {
+		return this;
+	}
+	
 	@Override
 	public Maybe<T> getAt(Int index) {
 		return original.getAt(reverseIndex(index));

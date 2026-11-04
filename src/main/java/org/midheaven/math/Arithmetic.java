@@ -1,5 +1,7 @@
 package org.midheaven.math;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.function.BiFunction;
 
 /**
@@ -9,6 +11,11 @@ import java.util.function.BiFunction;
  */
 public interface Arithmetic<T, D> {
 
+    Arithmetic<Integer, Rational> INTEGER = Arithmetic.of(0, Integer::sum, Rational::of);
+    Arithmetic<Long, Rational> LONG = Arithmetic.of(0L, Long::sum, Rational::of);
+    Arithmetic<Double, Double> DOUBLE = Arithmetic.of(0.0, Double::sum, (a,b) -> a / b);
+    Arithmetic<BigDecimal, BigDecimal> BIG_DECIMAL = Arithmetic.of(BigDecimal.ZERO, BigDecimal::add, (a, b) -> a.divide(BigDecimal.valueOf(b), RoundingMode.FLOOR));
+    
     /**
      * Creates an instance from the provided value.
      * @param zero the zero value

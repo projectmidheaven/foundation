@@ -13,6 +13,11 @@ class ReadOnlySingleBaseSequence<T> extends AbstractBaseSequence<T> {
     }
     
     @Override
+    public Sequence<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public Int indexOf(Object o) {
         if (element.equals(o)){
             return Int.ZERO;

@@ -18,7 +18,12 @@ class ReadOnlySubsequenceView<T> extends AbstractBaseSequence<T> {
 		this.fromIndex = fromIndex;
 		this.toIndex = toIndex;
 	}
-
+	
+	@Override
+	public Sequence<T> toUnmodifiable() {
+		return this;
+	}
+	
 	@Override
 	public Maybe<T> getAt(Int index) {
 		var newIndex = index.plus(fromIndex);

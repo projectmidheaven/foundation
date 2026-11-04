@@ -18,6 +18,12 @@ public abstract class AbstractSequence<T> extends AbstractBaseSequence<T>{
                    .enumerator();
     }
     
+    
+    @Override
+    public Sequence<T> toUnmodifiable() {
+        return new UnmodifiableSequenceDecorator<>(this);
+    }
+    
     @Override
     public final Int count() {
         return Int.of(size());

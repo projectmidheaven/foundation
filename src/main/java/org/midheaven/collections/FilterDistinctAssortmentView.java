@@ -64,7 +64,12 @@ class FilterDistinctAssortmentView<T> extends AbstractDistinctAssortment<T> {
     public Iterator<T> iterator() {
         return this.enumerator().toIterator();
     }
-
+    
+    @Override
+    public DistinctAssortment<T> toUnmodifiable() {
+        return this;
+    }
+    
     @Override
     public Set<T> toCollection() {
         return original.toCollection().stream().filter(predicate).collect(Collectors.toUnmodifiableSet());

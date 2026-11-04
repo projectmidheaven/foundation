@@ -54,6 +54,11 @@ final class TransformDistinctView<O, T> extends AbstractDistinctAssortment<T>{
     }
     
     @Override
+    public DistinctAssortment<T> toUnmodifiable() {
+        return this;
+    }
+    
+    @Override
     public Set<T> toCollection() {
         return original.toCollection().stream().map(transformation).collect(Collectors.toUnmodifiableSet());
     }
