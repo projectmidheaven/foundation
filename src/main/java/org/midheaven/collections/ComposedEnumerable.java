@@ -8,16 +8,20 @@ import java.util.List;
 
 final class ComposedEnumerable<T> implements Enumerable<T> {
     
-    private final List<Enumerable<T>> enumerables = new ArrayList<>(2);
-    
-    ComposedEnumerable(Enumerable<T> a, Enumerable<T> b) {
-        enumerables.add(a);
-        enumerables.add(b);
+    static <X> Enumerable<X> compose(Enumerable<X> a , Enumerable<X> b){
+        if (a.isEmpty()){
+            return b.isEmpty() ? Enumerable.empty() : b;
+        } else if (b.isEmpty()){
+            return a;
+        }
+        return new ComposedEnumerable<>(a, b);
     }
     
-    ComposedEnumerable(ComposedEnumerable<T> other, Enumerable<T> additional) {
-        enumerables.addAll(other.enumerables);
-        enumerables.add(additional);
+    private final List<Enumerable<T>> enumerables = new ArrayList<>(2);
+    
+    private ComposedEnumerable(Enumerable<T> a, Enumerable<T> b) {
+        enumerables.add(a);
+        enumerables.add(b);
     }
     
     @Override
@@ -55,10 +59,10 @@ final class ComposedEnumerable<T> implements Enumerable<T> {
 
 class ComposedEnumerator<T> implements   Enumerator<T> {
     
-    private final List<Enumerator<T>> enumerables;
+    private final List<? extends Enumerator<T>> enumerables;
     private int activeIndex = 0;
     
-    public ComposedEnumerator(List<Enumerable<T>> enumerables) {
+    public ComposedEnumerator(List<? extends Enumerable<T>> enumerables) {
         this.enumerables = enumerables.stream().map(Enumerable::enumerator).toList();
     }
     

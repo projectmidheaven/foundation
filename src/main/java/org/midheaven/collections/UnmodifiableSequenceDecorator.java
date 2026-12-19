@@ -122,7 +122,7 @@ final class UnmodifiableSequenceDecorator<T> extends AbstractBaseSequence<T> {
     }
     
     @Override
-    public Enumerable<T> concat(Enumerable<T> other) {
+    public Sequence<T> concat(Enumerable<T> other) {
         return original.concat(other);
     }
     

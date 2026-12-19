@@ -1,5 +1,8 @@
 package org.midheaven.collections;
 
+import org.midheaven.lang.NotNullable;
+import org.midheaven.lang.Nullable;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -61,8 +64,9 @@ public class ResizableSequenceBuilder{
 	 * @param origin the origin value
 	 * @return the result of from
 	 */
-	public <T> ResizableSequence<T> from(Iterable<? extends T> origin){
-		if (!origin.iterator().hasNext() ) {
+	public <T> @NotNullable ResizableSequence<T> from(@Nullable  Iterable<? extends T> origin){
+		
+		if (origin == null || !origin.iterator().hasNext() ) {
 			return empty();
 		}
 

@@ -1,5 +1,6 @@
 package org.midheaven.collections;
 
+import org.midheaven.lang.Nullable;
 import org.midheaven.math.Int;
 
 import java.util.Collections;
@@ -24,6 +25,29 @@ class EmptyDistinctAssortment<T> extends AbstractDistinctAssortment<T> {
     @Override
     public DistinctAssortment<T> toUnmodifiable() {
         return this;
+    }
+    
+    @Override
+    public DistinctAssortment<T> concat(Enumerable<T> other) {
+        if (other instanceof DistinctAssortment<T> distinctAssortment){
+            return distinctAssortment;
+        }
+        return DistinctAssortment.builder().from(other);
+    }
+    
+    @Override
+    public DistinctAssortment<T> concat(T a, T b , T ... adicional) {
+        return DistinctAssortment.builder().of(a,b,adicional);
+    }
+    
+    /**
+     * Performs concat.
+     * @param element the element to concat. can be null
+     * @return the result of concat
+     */
+    @Override
+    public DistinctAssortment<T> concatElement(@Nullable T element) {
+        return DistinctAssortment.builder().of(element);
     }
     
     @Override

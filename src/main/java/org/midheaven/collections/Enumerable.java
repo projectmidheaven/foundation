@@ -507,7 +507,20 @@ public interface Enumerable<T> extends Iterable<T> , Countable {
      * @return the result of concat
      */
     default Enumerable<T> concat(Enumerable<T> other) {
-        return new ComposedEnumerable<>(this, other);
+        return ComposedEnumerable.compose(this, other);
+    }
+    
+    default Enumerable<T> concat(T a, T b , T ... adicional) {
+        return concat(Enumerable.<T>of(a,b,adicional));
+    }
+    
+    /**
+     * Performs concat.
+     * @param element the element to concat. can be null
+     * @return the result of concat
+     */
+    default Enumerable<T> concatElement(@Nullable T element) {
+        return ComposedEnumerable.compose(this, Enumerable.single(element));
     }
     
     /**

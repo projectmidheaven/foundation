@@ -1,6 +1,7 @@
 package org.midheaven.collections;
 
 import org.midheaven.lang.Maybe;
+import org.midheaven.lang.Nullable;
 import org.midheaven.math.Int;
 import org.midheaven.math.IntAccumulator;
 
@@ -94,6 +95,30 @@ public interface Sequence<T> extends Assortment<T> {
 	}
 	
 	/**
+	 * Performs concat.
+	 * @param other the other value
+	 * @return the result of concat
+	 */
+	@Override
+	default Sequence<T> concat(Enumerable<T> other) {
+		return ComposedSequence.compose(this, other.toSequence());
+	}
+	
+	@Override
+	default Sequence<T> concat(T a, T b , T ... adicional) {
+		return concat(Enumerable.of(a,b,adicional));
+	}
+	
+	/**
+	 * Performs concat.
+	 * @param element the element to concat. can be null
+	 * @return the result of concat
+	 */
+	@Override
+	default Sequence<T> concatElement(@Nullable T element) {
+		return ComposedSequence.compose(this, Sequence.builder().of(element));
+	}
+	/**
 	 * Performs first.
 	 * @return the result of first
 	 */
@@ -106,11 +131,7 @@ public interface Sequence<T> extends Assortment<T> {
 	}
 	
 	default T firstOrNull() {
-		var iterator =  iterator();
-		if (iterator.hasNext()) {
-			return iterator.next();
-		}
-		return null;
+		return first().orNull();
 	}
 	
 	
@@ -127,11 +148,7 @@ public interface Sequence<T> extends Assortment<T> {
 	}
 	
 	default T lastOrNull() {
-		var reverseIterator = reverseIterator();
-		if (reverseIterator.hasNext()) {
-			return reverseIterator.next();
-		}
-		return null;
+		return last().orNull();
 	}
 	
 	/**

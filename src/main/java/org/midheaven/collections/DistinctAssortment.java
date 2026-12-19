@@ -1,5 +1,7 @@
 package org.midheaven.collections;
 
+import org.midheaven.lang.Nullable;
+
 import java.util.Comparator;
 import java.util.Set;
 import java.util.function.Function;
@@ -19,6 +21,51 @@ public interface DistinctAssortment<T> extends Assortment<T> {
      */
     static DistinctAssortmentBuilder builder(){
         return DistinctAssortmentBuilder.INSTANCE;
+    }
+    
+    /**
+     * Performs concat.
+     * @param other the other value
+     * @return the result of concat
+     */
+    @Override
+    default DistinctAssortment<T> concat(Enumerable<T> other) {
+        if (other.isEmpty()){
+            return this;
+        }
+        var resizable = DistinctAssortment.builder().resizable().from(this);
+        resizable.addAll(other);
+      
+        return resizable.toUnmodifiable();
+    }
+    
+    @Override
+    default DistinctAssortment<T> concat(T a, T b , T ... adicional) {
+        var resizable = DistinctAssortment.builder().resizable().from(this);
+        resizable.add(a);
+        resizable.add(b);
+        
+        for (var element : adicional){
+            resizable.add(element);
+        }
+        
+        return resizable.toUnmodifiable();
+    }
+    
+    /**
+     * Performs concat.
+     * @param element the element to concat. can be null
+     * @return the result of concat
+     */
+    @Override
+    default DistinctAssortment<T> concatElement(@Nullable T element) {
+        if (this.contains(element)){
+            return this;
+        }
+        var resizable = DistinctAssortment.builder().resizable().from(this);
+        resizable.add(element);
+        
+        return resizable.toUnmodifiable();
     }
     
     /**
